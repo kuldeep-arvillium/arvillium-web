@@ -20,7 +20,6 @@ export const metadata: Metadata = {
     url: "/ai-shipyard",
     type: "website",
     siteName: "Arvillium",
-    // [OG image placeholder] Add a 1200x627 PNG at public/og/ai-shipyard.png for LinkedIn previews.
     images: [{ url: "/og/ai-shipyard.png", width: 1200, height: 627, alt: "Arvillium AI Shipyard" }],
   },
   twitter: {
