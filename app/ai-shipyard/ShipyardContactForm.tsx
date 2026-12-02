@@ -22,9 +22,9 @@ export default function ShipyardContactForm() {
       .map(([k, v]) => `${k}=${v}`)
       .join(", ");
     const message = [
-      String(data.get("message") || "").trim() || "(No message, please get in touch to book a 20-minute call.)",
+      String(data.get("message") || "").trim() || "(No message added.)",
       "",
-      "Source: /ai-shipyard landing page",
+      "Request: 20-minute call (Arvillium AI Shipyard landing page)",
       utmLine ? `UTM: ${utmLine}` : "",
     ]
       .filter(Boolean)
@@ -58,8 +58,8 @@ export default function ShipyardContactForm() {
   if (status === "sent") {
     return (
       <div role="status" className="text-center py-10">
-        <p className="text-xl font-bold text-[#1A1A1A] mb-2">Thank you. We have your details.</p>
-        <p className="text-gray-600">Someone from our team will reply within one business day to set up your call.</p>
+        <p className="text-xl font-bold text-[#1A1A1A] mb-2">Thank you. Your request is in.</p>
+        <p className="text-gray-600">We will reply within one business day to agree a time for your 20-minute call.</p>
       </div>
     );
   }
@@ -98,10 +98,10 @@ export default function ShipyardContactForm() {
         disabled={status === "sending"}
         className="w-full min-h-[48px] py-3 bg-[#F0821E] hover:bg-[#D96800] disabled:opacity-60 text-white rounded-lg font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0821E] focus-visible:ring-offset-2"
       >
-        {status === "sending" ? "Sending…" : "Ask us to call you"}
+        {status === "sending" ? "Sending…" : "Request my 20-minute call"}
       </button>
       <p aria-live="polite" className="text-sm text-red-700 min-h-[1.25rem]">
-        {status === "error" && "Something went wrong. Please try again, or email us from the Contact page."}
+        {status === "error" && "Something went wrong. Please try again."}
       </p>
     </form>
   );

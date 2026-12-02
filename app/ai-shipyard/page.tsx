@@ -156,7 +156,7 @@ export default function AiShipyardPage() {
             Your team focuses on the product. Our AI Shipyard pods build, test and ship the AI.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <TrackedCta ctaId="hero_book" location="hero" kind="book">
+            <TrackedCta ctaId="hero_book" location="hero">
               Book a 20-minute call
             </TrackedCta>
             <TrackedCta ctaId="hero_how_pod_works" location="hero" href="#how-it-works" variant="secondary">
@@ -385,7 +385,7 @@ export default function AiShipyardPage() {
               <li>[Price or terms]</li>
             </ul>
             <div>
-              <TrackedCta ctaId="sprint_book" location="proof_sprint" kind="book">
+              <TrackedCta ctaId="sprint_book" location="proof_sprint">
                 [Proof Sprint call to action]
               </TrackedCta>
             </div>
@@ -400,18 +400,32 @@ export default function AiShipyardPage() {
             <h2 id="book-heading" className="text-3xl lg:text-4xl font-bold text-white leading-tight mb-4">
               Book a 20-minute call
             </h2>
-            <p className="text-lg text-gray-300 leading-relaxed mb-4">
+            <p className="text-lg text-gray-300 leading-relaxed mb-8">
               Tell us what you want to ship. We will tell you honestly how a forward deployed engineer and an
               AI Shipyard pod could help, and how quickly.
             </p>
-            <div className="mb-8" />
-            <TrackedCta ctaId="final_book" location="final_cta" kind="book">
-              Book a 20-minute call
-            </TrackedCta>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#FBAE40] mb-4">What happens next</h3>
+            <ol className="space-y-4">
+              {[
+                "Send us your details using the form.",
+                "We reply within one business day to agree a time.",
+                "You spend 20 minutes with our team talking through what you want to ship.",
+              ].map((step, i) => (
+                <li key={step} className="flex gap-4 text-gray-200 leading-relaxed">
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex w-8 h-8 shrink-0 items-center justify-center rounded-full bg-[#F0821E] text-white text-sm font-bold"
+                  >
+                    {i + 1}
+                  </span>
+                  <span className="pt-1">{step}</span>
+                </li>
+              ))}
+            </ol>
           </div>
           <div className="bg-white rounded-2xl p-6 sm:p-8 reveal">
-            <h3 className="text-lg font-bold text-[#1A1A1A] mb-1">Prefer we call you?</h3>
-            <p className="text-gray-600 mb-5">Leave your details and we will set up a time.</p>
+            <h3 className="text-xl font-bold text-[#1A1A1A] mb-1">Request your call</h3>
+            <p className="text-gray-600 mb-5">It takes less than a minute.</p>
             <ShipyardContactForm />
           </div>
         </div>
