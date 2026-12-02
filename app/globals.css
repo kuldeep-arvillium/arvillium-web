@@ -55,3 +55,9 @@ html {
   background: #F0821E;
   border-radius: 3px;
 }
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

@@ -9,6 +9,7 @@ const navLinks = [
     label: "Services",
     href: "/services",
     dropdown: [
+      { label: "Arvillium AI Shipyard", href: "/ai-shipyard" },
       { label: "AI & Generative AI", href: "/services/ai-genai" },
       { label: "Data Engineering & Cloud", href: "/services/data-cloud" },
       { label: "Product & Platform Engineering", href: "/services/product-platform" },
